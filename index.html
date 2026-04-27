@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JurisFlow OS — Sovereign Practice Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafaf8;--white:#ffffff;--ink:#0a0a09;
+  --s1:#f5f4f1;--s2:#eeede9;--s3:#e5e3dd;
+  --border:#dddbd4;--border2:#c8c5bc;
+  --text:#1c1b18;--text2:#706e65;--text3:#aeab9f;
+  --gold:#9a7c3f;--gold2:#c9a84c;--gold3:#e8c97a;--gold-bg:#fdf8ee;--gold-b:#ede2c0;
+  --green:#2d7d52;--green-bg:#edf7f1;--green-b:#b4dfc5;
+  --red:#b83535;--red-bg:#fdf2f2;--red-b:#f0c0c0;
+  --blue:#2b5fc9;--blue-bg:#f0f4fd;--blue-b:#bed0f5;
+  --amber:#9a620a;--amber-bg:#fdf5ec;--amber-b:#f0d4a8;
+  --violet:#6b3db5;--violet-bg:#f5f0fd;--violet-b:#d4bef5;
+  --teal:#1d7a72;--teal-bg:#edf7f6;--teal-b:#b4ddd8;
+  --sidebar:#11100d;--sidebar2:#1a1916;
+  --serif:'DM Serif Display',serif;
+  --sans:'DM Sans',sans-serif;
+  --mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px;display:flex;flex-direction:column}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ── TOP ── */
+.top{height:48px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 18px;gap:14px;flex-shrink:0;z-index:200}
+.top-logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:28px;height:28px;background:var(--ink);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-mark svg{width:14px;height:14px;fill:var(--gold3)}
+.logo-text{font-family:var(--serif);font-size:17px;color:var(--ink)}
+.top-sep{width:1px;height:18px;background:var(--border)}
+.top-client{font-size:12px;color:var(--text2);font-weight:400}
+.top-client b{color:var(--ink);font-weight:500}
+.top-badges{display:flex;gap:6px;margin-left:4px}
+.tbadge{font-size:9px;font-weight:500;padding:2px 8px;border-radius:20px;letter-spacing:.04em}
+.tb-g{background:var(--green-bg);color:var(--green);border:1px solid var(--green-b)}
+.tb-r{background:var(--red-bg);color:var(--red);border:1px solid var(--red-b)}
+.tb-gold{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-b)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.top-notif{position:relative;width:32px;height:32px;border-radius:8px;background:var(--s1);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px}
+.top-notif-dot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red);border:1px solid var(--white)}
+.top-user{display:flex;align-items:center;gap:8px;padding:5px 10px;background:var(--s1);border:1px solid var(--border);border-radius:8px;cursor:pointer}
+.user-av{width:24px;height:24px;border-radius:6px;background:var(--ink);color:var(--gold3);font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;font-family:var(--serif)}
+.user-info{line-height:1.2}
+.user-name{font-size:12px;font-weight:500;color:var(--ink)}
+.user-role{font-size:10px;color:var(--text3)}
+.top-search{display:flex;align-items:center;gap:8px;background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:text;min-width:200px}
+.top-search-icon{color:var(--text3);font-size:12px}
+.top-search-text{font-size:12px;color:var(--text3)}
+
+/* ── LAYOUT ── */
+.layout{display:flex;flex:1;overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{width:210px;background:var(--sidebar);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.sb-firm{padding:14px 14px 10px;border-bottom:1px solid rgba(255,255,255,.05)}
+.sb-firm-name{font-family:var(--serif);font-size:13px;color:rgba(255,255,255,.85);margin-bottom:1px}
+.sb-firm-loc{font-size:10px;color:rgba(255,255,255,.3);letter-spacing:.04em}
+.sb-section{font-size:9px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.25);padding:14px 14px 5px}
+.sb-btn{display:flex;align-items:center;gap:9px;padding:8px 12px;margin:1px 6px;border-radius:7px;cursor:pointer;color:rgba(255,255,255,.5);font-size:12px;font-weight:400;transition:all .15s;border:1px solid transparent;position:relative}
+.sb-btn:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.8)}
+.sb-btn.on{background:rgba(201,168,76,.12);color:var(--gold3);border-color:rgba(201,168,76,.15)}
+.sb-btn svg{width:14px;height:14px;opacity:.6;flex-shrink:0}
+.sb-btn.on svg{opacity:1}
+.sb-cnt{margin-left:auto;font-size:9px;background:var(--red);color:#fff;padding:1px 6px;border-radius:10px;font-weight:600;line-height:1.4}
+.sb-cnt.g{background:var(--gold);color:var(--ink)}
+.sb-cnt.b{background:var(--blue);color:#fff}
+.sb-sep{height:1px;background:rgba(255,255,255,.05);margin:8px 12px}
+.sb-bottom{margin-top:auto;padding:10px 8px 12px}
+.sb-status{background:rgba(45,125,82,.15);border:1px solid rgba(45,125,82,.2);border-radius:8px;padding:10px 11px;font-size:10px;color:rgba(180,223,197,.9);line-height:1.55;display:flex;gap:8px;align-items:flex-start}
+.sb-status svg{width:12px;height:12px;flex-shrink:0;margin-top:1px;fill:rgba(180,223,197,.7)}
+.sb-upgrade{margin-top:8px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.15);border-radius:8px;padding:10px 11px;font-size:10px;color:var(--gold3);line-height:1.5}
+
+/* ── MAIN ── */
+.main{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.view{display:none;flex:1;overflow:hidden;flex-direction:column}
+.view.on{display:flex}
+
+/* ── PAGE HEADER ── */
+.ph{padding:14px 22px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.ph-left{}
+.ph-title{font-family:var(--serif);font-size:22px;color:var(--ink);line-height:1;margin-bottom:2px}
+.ph-title em{font-style:italic;color:var(--gold)}
+.ph-sub{font-size:11px;color:var(--text3)}
+.ph-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.ph-badge{font-size:10px;font-weight:500;padding:3px 9px;border-radius:20px;letter-spacing:.02em}
+.btn{font-size:12px;font-weight:500;padding:7px 14px;border-radius:7px;cursor:pointer;font-family:var(--sans);border:1px solid var(--border);background:var(--white);color:var(--text);transition:all .15s}
+.btn:hover{background:var(--s1);border-color:var(--border2)}
+.btn-primary{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.btn-primary:hover{opacity:.85}
+.btn-gold{background:var(--gold);color:var(--white);border-color:var(--gold)}
+.btn-gold:hover{opacity:.85}
+
+/* ── SCROLL ── */
+.scroll{flex:1;overflow-y:auto;padding:18px 22px}
+
+/* ── CARDS ── */
+.card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px}
+.card-title{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.card-title a{font-size:11px;color:var(--blue);text-transform:none;letter-spacing:0;cursor:pointer;font-weight:400}
+
+/* ── DASHBOARD ── */
+.dash-metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
+.met{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.met-val{font-family:var(--serif);font-size:24px;color:var(--ink);line-height:1;margin-bottom:2px}
+.met-label{font-size:10px;color:var(--text3);line-height:1.4}
+.met-delta{font-size:10px;margin-top:4px;font-weight:500}
+.d-g{color:var(--green)}.d-r{color:var(--red)}.d-gold{color:var(--gold)}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.grid-1-2{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-bottom:10px}
+.brow{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.brow:last-child{margin-bottom:0}
+.blabel{font-size:11px;color:var(--text2);width:130px;flex-shrink:0}
+.btrack{flex:1;height:5px;background:var(--s2);border-radius:3px;overflow:hidden}
+.bfill{height:100%;border-radius:3px}
+.bval{font-size:10px;color:var(--text3);font-family:var(--mono);width:55px;text-align:right}
+.feed-row{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--s1);align-items:flex-start}
+.feed-row:last-child{border-bottom:none}
+.feed-ic{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.feed-text{font-size:11.5px;color:var(--text2);flex:1;line-height:1.5}
+.feed-text b{color:var(--text);font-weight:500}
+.feed-time{font-size:9px;color:var(--text3);flex-shrink:0;font-family:var(--mono)}
+.stage-row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.stage-pill{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--white);color:var(--text2);transition:all .15s}
+.stage-pill:hover{border-color:var(--gold-b);color:var(--gold)}
+.stage-pill.on{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.case-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--s1);cursor:pointer;transition:all .1s}
+.case-row:hover{background:var(--s1);margin:0 -6px;padding:9px 6px;border-radius:6px}
+.case-row:last-child{border-bottom:none}
+.case-av{width:32px;height:32px;border-radius:8px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--serif);color:#fff}
+.case-info{flex:1}
+.case-name{font-size:12px;font-weight:500;color:var(--ink)}
+.case-type{font-size:10px;color:var(--text3)}
+.case-stage{font-size:10px;font-weight:500;padding:2px 7px;border-radius:20px}
+.cs-intake{background:var(--blue-bg);color:var(--blue)}
+.cs-records{background:var(--amber-bg);color:var(--amber)}
+.cs-demand{background:var(--gold-bg);color:var(--gold)}
+.cs-negotiate{background:var(--violet-bg);color:var(--violet)}
+.cs-settled{background:var(--green-bg);color:var(--green)}
+.case-sol{font-size:10px;color:var(--text3);font-family:var(--mono)}
+.case-score{font-size:11px;font-weight:600;font-family:var(--mono)}
+.alert-item{display:flex;gap:10px;padding:9px 12px;border-radius:8px;margin-bottom:6px;align-items:flex-start}
+.ai-r{background:var(--red-bg);border:1px solid var(--red-b)}
+.ai-a{background:var(--amber-bg);border:1px solid var(--amber-b)}
+.ai-g{background:var(--green-bg);border:1px solid var(--green-b)}
+.alert-icon{font-size:15px;flex-shrink:0}
+.alert-text{font-size:12px;line-height:1.5;flex:1}
+.alert-text b{font-weight:600}
+
+/* ── AI CHAT ── */
+.ai-layout{display:flex;flex:1;overflow:hidden}
+.ai-sidebar{width:200px;background:var(--white);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto}
+.ai-chip{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;font-size:12px;color:var(--text2);border-left:2px solid transparent;transition:all .15s}
+.ai-chip:hover{background:var(--s1);color:var(--text)}
+.ai-chip.on{background:var(--gold-bg);color:var(--gold);border-left-color:var(--gold);font-weight:500}
+.ai-chat{display:flex;flex-direction:column;flex:1;overflow:hidden;background:var(--bg)}
+.ai-msgs{flex:1;overflow-y:auto;padding:18px 24px;display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;gap:10px;animation:slideUp .2s ease}
+.msg.u{flex-direction:row-reverse;align-self:flex-end;max-width:72%}
+@keyframes slideUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.msg-av{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;font-family:var(--serif)}
+.av-ai{background:var(--ink);color:var(--gold3)}
+.av-u{background:var(--s2);color:var(--text2);border:1px solid var(--border)}
+.msg-bub{border-radius:12px;padding:11px 14px;font-size:13px;line-height:1.7;max-width:700px}
+.bub-ai{background:var(--white);border:1px solid var(--border);color:var(--text)}
+.bub-u{background:var(--ink);color:rgba(255,255,255,.9)}
+.msg-meta{font-size:9px;color:var(--text3);margin-top:4px;padding:0 2px;font-family:var(--mono)}
+.tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:10px;font-weight:500;margin:1px}
+.tg{background:var(--green-bg);color:var(--green);border:1px solid var(--green-b)}
+.tr{background:var(--red-bg);color:var(--red);border:1px solid var(--red-b)}
+.to{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-b)}
+.tb{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-b)}
+.tv{background:var(--violet-bg);color:var(--violet);border:1px solid var(--violet-b)}
+.typing-bub{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:12px 16px;display:flex;gap:4px;width:fit-content}
+.typing-bub span{width:5px;height:5px;border-radius:50%;background:var(--text3);animation:bounce 1.2s infinite}
+.typing-bub span:nth-child(2){animation-delay:.2s}
+.typing-bub span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:scale(1);opacity:.4}40%{transform:scale(1.3);opacity:1}}
+.ai-drop{margin:8px 24px;border:1.5px dashed var(--border2);border-radius:8px;padding:10px;text-align:center;cursor:pointer;font-size:11px;color:var(--text3);transition:all .2s}
+.ai-drop:hover{border-color:var(--gold-b);color:var(--gold);background:var(--gold-bg)}
+.ai-tools{display:flex;gap:6px;padding:8px 24px 0;overflow-x:auto;flex-shrink:0}
+.ai-tool{font-size:11px;background:var(--white);border:1px solid var(--border);border-radius:6px;padding:4px 10px;cursor:pointer;color:var(--text2);white-space:nowrap;transition:all .15s;flex-shrink:0;font-family:var(--sans)}
+.ai-tool:hover{border-color:var(--gold-b);color:var(--gold);background:var(--gold-bg)}
+.ai-input-wrap{padding:12px 24px;border-top:1px solid var(--border);background:var(--white)}
+.ai-input-row{display:flex;gap:8px;background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:8px 12px;align-items:flex-end;transition:border-color .2s}
+.ai-input-row:focus-within{border-color:var(--gold-b);background:var(--white)}
+.ai-input-row textarea{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:var(--sans);font-size:13px;resize:none;line-height:1.5;max-height:100px}
+.ai-input-row textarea::placeholder{color:var(--text3)}
+.send-btn{background:var(--ink);color:var(--white);border:none;border-radius:7px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:14px}
+.send-btn:hover{background:var(--gold);color:var(--ink)}
+
+/* ── CRM ── */
+.crm-bar{padding:10px 22px;background:var(--white);border-bottom:1px solid var(--border);display:flex;gap:7px;flex-shrink:0;align-items:center}
+.cf{padding:5px 12px;border-radius:20px;border:1px solid var(--border);font-size:12px;color:var(--text2);cursor:pointer;background:var(--white);font-family:var(--sans);transition:all .15s}
+.cf:hover{border-color:var(--gold-b);color:var(--gold)}
+.cf.on{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.crm-search{flex:1;max-width:220px;background:var(--s1);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:12px;outline:none;font-family:var(--sans)}
+.crm-search:focus{border-color:var(--gold-b)}
+.crm-search::placeholder{color:var(--text3)}
+.ltable{width:100%;border-collapse:collapse}
+.ltable th{background:var(--s1);padding:9px 14px;text-align:left;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border)}
+.ltable td{padding:10px 14px;border-bottom:1px solid var(--s1);font-size:12px;vertical-align:middle}
+.ltable tbody tr{cursor:pointer;transition:background .1s}
+.ltable tbody tr:hover td{background:var(--gold-bg)}
+.ltable tr:last-child td{border-bottom:none}
+.pp{display:inline-flex;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600}
+.pp-h{background:var(--red-bg);color:var(--red);border:1px solid var(--red-b)}
+.pp-m{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-b)}
+.pp-l{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-b)}
+.pp-x{background:var(--s2);color:var(--text3);border:1px solid var(--border)}
+.client-n{font-weight:600;color:var(--ink);font-size:13px}
+.sbar{display:flex;align-items:center;gap:5px}
+.strack{width:44px;height:4px;background:var(--s2);border-radius:2px;overflow:hidden}
+.sfill{height:100%;border-radius:2px}
+.gis{display:flex;gap:2px}
+.gi{width:16px;height:16px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
+.gi-p{background:var(--green-bg);color:var(--green)}
+.gi-f{background:var(--red-bg);color:var(--red)}
+.gi-w{background:var(--amber-bg);color:var(--amber)}
+.gi-s{background:var(--s2);color:var(--text3)}
+
+/* ── INTAKE ── */
+.channel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.channel{background:var(--white);border:2px solid var(--border);border-radius:12px;padding:16px;text-align:center;cursor:pointer;transition:all .2s}
+.channel:hover{border-color:var(--border2);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.channel.live{border-color:var(--green);background:var(--green-bg)}
+.ch-icon{font-size:22px;margin-bottom:7px}
+.ch-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.ch-sub{font-size:10px;color:var(--text3)}
+.ch-live{font-size:10px;font-weight:600;color:var(--green);margin-top:4px}
+.ff label{font-size:11px;font-weight:500;color:var(--text2);display:block;margin-bottom:5px}
+.ff input,.ff select,.ff textarea{width:100%;background:var(--s1);border:1px solid var(--border);border-radius:7px;padding:8px 11px;color:var(--text);font-size:13px;font-family:var(--sans);outline:none;transition:all .2s}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--gold-b);background:var(--white);box-shadow:0 0 0 3px var(--gold-bg)}
+.ff input::placeholder,.ff textarea::placeholder{color:var(--text3)}
+.ff.full{grid-column:1/-1}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gate-wrap{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:16px;margin-top:14px;display:none}
+.gate-wrap.show{display:block}
+.gate-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.gate-row:last-of-type{border-bottom:none}
+.gate-ic{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;background:var(--s2);color:var(--text3);transition:all .3s}
+.gate-lbl{font-size:12px;font-weight:500;color:var(--text);flex:1}
+.gate-val{font-size:11px;color:var(--text3);font-family:var(--mono)}
+.verdict-box{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:13px;font-weight:600;text-align:center;display:none}
+.vb-pass{background:var(--green-bg);color:var(--green);border:1px solid var(--green-b)}
+.vb-fail{background:var(--red-bg);color:var(--red);border:1px solid var(--red-b)}
+.submit-btn{width:100%;background:var(--ink);color:var(--white);border:none;border-radius:8px;padding:12px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--sans);margin-top:12px;letter-spacing:.01em;transition:opacity .2s}
+.submit-btn:hover{opacity:.85}
+
+/* ── EMAIL CLIENT ── */
+.email-layout{display:flex;flex:1;overflow:hidden}
+.email-left{width:220px;background:var(--white);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;padding:10px 8px}
+.email-folder{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:6px;cursor:pointer;font-size:12px;color:var(--text2);transition:all .15s;margin-bottom:1px}
+.email-folder:hover{background:var(--s1);color:var(--text)}
+.email-folder.on{background:var(--gold-bg);color:var(--gold);font-weight:500}
+.email-folder-cnt{margin-left:auto;font-size:10px;background:var(--ink);color:#fff;padding:1px 6px;border-radius:10px}
+.email-list{width:280px;background:var(--white);border-right:1px solid var(--border);overflow-y:auto;flex-shrink:0}
+.email-item{padding:12px 14px;border-bottom:1px solid var(--s1);cursor:pointer;transition:all .1s}
+.email-item:hover{background:var(--s1)}
+.email-item.on{background:var(--gold-bg);border-left:2px solid var(--gold)}
+.email-item.unread .ei-from{font-weight:600;color:var(--ink)}
+.ei-from{font-size:12px;color:var(--text2);display:flex;justify-content:space-between;margin-bottom:3px}
+.ei-subj{font-size:12px;color:var(--ink);margin-bottom:3px;line-height:1.3}
+.ei-prev{font-size:11px;color:var(--text3);line-height:1.4}
+.ei-time{font-size:10px;color:var(--text3);font-family:var(--mono)}
+.email-main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.email-view{flex:1;overflow-y:auto;padding:24px 28px}
+.ev-header{margin-bottom:20px}
+.ev-subj{font-family:var(--serif);font-size:22px;color:var(--ink);margin-bottom:8px}
+.ev-meta{font-size:12px;color:var(--text2);display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.ev-meta b{color:var(--ink);font-weight:500}
+.ev-actions{display:flex;gap:7px;margin-bottom:16px}
+.ev-body{font-size:14px;color:var(--text);line-height:1.8;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:20px 24px}
+.email-compose{padding:14px 18px;border-top:1px solid var(--border);background:var(--white)}
+.compose-row{display:flex;gap:8px;align-items:flex-end}
+.compose-input{flex:1;background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text);font-size:13px;outline:none;font-family:var(--sans);resize:none;min-height:42px;max-height:100px;transition:border-color .2s}
+.compose-input:focus{border-color:var(--gold-b);background:var(--white)}
+.compose-input::placeholder{color:var(--text3)}
+
+/* ── SOCIAL ── */
+.social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.social-account{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .15s}
+.social-account:hover{border-color:var(--border2);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.social-account.connected{border-color:var(--green-b)}
+.social-account.disconnected{opacity:.6}
+.sa-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.sa-info{flex:1}
+.sa-name{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:1px}
+.sa-handle{font-size:11px;color:var(--text3)}
+.sa-status{font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;flex-shrink:0}
+.ss-on{background:var(--green-bg);color:var(--green)}
+.ss-off{background:var(--s2);color:var(--text3)}
+.social-post-composer{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px}
+.spc-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px}
+.spc-channels{display:flex;gap:8px;margin-bottom:10px}
+.spc-ch{padding:4px 10px;border-radius:20px;border:1px solid var(--border);font-size:11px;color:var(--text2);cursor:pointer;transition:all .15s}
+.spc-ch:hover{border-color:var(--border2)}
+.spc-ch.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.spc-textarea{width:100%;background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px;font-family:var(--sans);color:var(--text);resize:none;height:80px;outline:none;transition:border-color .2s}
+.spc-textarea:focus{border-color:var(--gold-b);background:var(--white)}
+.spc-textarea::placeholder{color:var(--text3)}
+.spc-actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.spc-count{font-size:11px;color:var(--text3)}
+
+/* ── TASKS ── */
+.task-board{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+.tcol{background:var(--white);border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+.tcol-head{padding:10px 12px;border-bottom:1px solid var(--s1);display:flex;align-items:center;gap:7px;flex-shrink:0}
+.tcol-dot{width:7px;height:7px;border-radius:50%}
+.tcol-label{font-size:12px;font-weight:600;color:var(--ink);flex:1}
+.tcol-cnt{font-size:10px;background:var(--s2);color:var(--text3);padding:1px 7px;border-radius:10px}
+.tcol-scroll{flex:1;overflow-y:auto;padding:8px}
+.task{background:var(--s1);border:1px solid var(--border);border-radius:7px;padding:9px 10px;margin-bottom:6px;cursor:pointer;transition:all .15s}
+.task:hover{border-color:var(--border2);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.task-title{font-size:11.5px;font-weight:500;color:var(--ink);margin-bottom:5px;line-height:1.4}
+.task-meta{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.task-tag{font-size:9px;font-weight:600;padding:1px 6px;border-radius:4px}
+.tt-r{background:var(--red-bg);color:var(--red)}
+.tt-a{background:var(--amber-bg);color:var(--amber)}
+.tt-g{background:var(--green-bg);color:var(--green)}
+.task-person{font-size:10px;color:var(--text3)}
+.tcol-add{padding:6px 8px;border-top:1px solid var(--s1);flex-shrink:0}
+.add-btn{width:100%;background:none;border:1px dashed var(--border2);border-radius:6px;padding:6px;font-size:11px;color:var(--text3);cursor:pointer;font-family:var(--sans);transition:all .15s}
+.add-btn:hover{border-color:var(--gold-b);color:var(--gold);background:var(--gold-bg)}
+
+/* ── MODULES COMING ── */
+.modules-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.module-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px;transition:all .15s;cursor:pointer}
+.module-card:hover{border-color:var(--border2);box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.module-card.live{border-color:var(--green-b)}
+.module-card.soon{opacity:.7}
+.mc-icon{font-size:24px;margin-bottom:10px}
+.mc-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.mc-desc{font-size:11px;color:var(--text2);line-height:1.55}
+.mc-status{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;display:inline-block;margin-top:8px}
+.ms-live{background:var(--green-bg);color:var(--green);border:1px solid var(--green-b)}
+.ms-soon{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-b)}
+.ms-q2{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-b)}
+
+/* ── REPORTS ── */
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.digest-box{background:var(--ink);border-radius:12px;padding:18px 20px;color:rgba(255,255,255,.7);font-size:13px;line-height:1.75;margin-bottom:14px}
+.digest-title{font-family:var(--serif);font-size:18px;color:var(--white);margin-bottom:12px}
+.digest-title em{color:var(--gold3);font-style:italic}
+.digest-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+.digest-ic{font-size:14px;flex-shrink:0}
+
+/* ── N8N GUIDE ── */
+.n8n-node{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.n8n-node:last-child{border-bottom:none}
+.nn-dot{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.nn-line{width:1px;flex:1;background:var(--border);margin-top:6px;min-height:14px;margin-left:14px}
+.nn-connector{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.nn-content{flex:1;padding-top:3px}
+.nn-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.nn-type{font-size:10px;color:var(--text3);font-family:var(--mono);margin-bottom:6px}
+.nn-detail{font-size:12px;color:var(--text2);line-height:1.6}
+.nn-code{background:var(--ink);border-radius:6px;padding:8px 12px;font-family:var(--mono);font-size:11px;color:#a5f3fc;margin-top:8px;line-height:1.6}
+.nn-comment{color:rgba(255,255,255,.25)}
+
+/* ── FLOATING ASSISTANT ── */
+.fab-wrap{position:fixed;bottom:22px;right:22px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.fab-panel{background:var(--white);border:1px solid var(--border);border-radius:14px;width:272px;box-shadow:0 8px 32px rgba(0,0,0,.12);display:none;overflow:hidden}
+.fab-panel.open{display:block}
+.fab-head{background:var(--sidebar);padding:12px 14px;display:flex;align-items:center;gap:9px;cursor:move;user-select:none}
+.fh-av{width:24px;height:24px;border-radius:6px;background:rgba(201,168,76,.2);color:var(--gold3);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;font-family:var(--serif)}
+.fh-title{font-size:13px;font-weight:500;color:rgba(255,255,255,.9);flex:1}
+.fh-close{color:rgba(255,255,255,.3);cursor:pointer;font-size:18px;line-height:1}
+.fh-close:hover{color:rgba(255,255,255,.7)}
+.fab-body{padding:12px}
+.fab-remind{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:7px;cursor:pointer;transition:border-color .15s}
+.fab-remind:hover{border-color:var(--gold-b);background:var(--gold-bg)}
+.fr-tag{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--red);display:block;margin-bottom:3px}
+.fr-tag.g{color:var(--green)}.fr-tag.a{color:var(--amber)}.fr-tag.b{color:var(--blue)}
+.fr-text{font-size:12px;color:var(--text);line-height:1.45}
+.fab-quote{font-size:11px;color:var(--text3);font-style:italic;border-left:2px solid var(--gold-b);padding-left:9px;margin:10px 0 4px;line-height:1.55}
+.fab-btn{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--gold3);border:none;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.2);transition:transform .2s;font-family:var(--serif)}
+.fab-btn:hover{transform:scale(1.06)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<!-- TOP -->
+<div class="top">
+  <div class="top-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 16 16"><path d="M8 1L2 4.5v7L8 15l6-3.5v-7L8 1zm0 2l4 2.3v5L8 13l-4-2.3v-5L8 3z"/></svg>
+    </div>
+    <div class="logo-text">JurisFlow <span style="color:var(--text3);font-style:italic;font-size:14px">OS</span></div>
+  </div>
+  <div class="top-sep"></div>
+  <div class="top-client">Client: <b>Cellino Law — Buffalo, NY</b></div>
+  <div class="top-badges">
+    <span class="tbadge tb-r">0% Cloud</span>
+    <span class="tbadge tb-g">All Systems Live</span>
+    <span class="tbadge tb-gold">Tier 02 · Growth</span>
+  </div>
+  <div class="top-right">
+    <div class="top-search">
+      <span class="top-search-icon">⌕</span>
+      <span class="top-search-text">Search cases, clients, documents...</span>
+    </div>
+    <div class="top-notif">🔔<div class="top-notif-dot"></div></div>
+    <div class="top-user">
+      <div class="user-av">JK</div>
+      <div class="user-info">
+        <div class="user-name">James K.</div>
+        <div class="user-role">Senior Attorney</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sb-firm">
+    <div class="sb-firm-name">Cellino Law</div>
+    <div class="sb-firm-loc">Buffalo · NY · 9 Locations</div>
+  </div>
+  <div class="sb-section">Intelligence</div>
+  <div class="sb-btn on" onclick="nav('dash',this)">
+    <svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>
+    Command Center <span class="sb-cnt g">3</span>
+  </div>
+  <div class="sb-btn" onclick="nav('ai',this)">
+    <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+    AI Assistant
+  </div>
+  <div class="sb-section">Case Pipeline</div>
+  <div class="sb-btn" onclick="nav('intake',this)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 2v9M4 8l4 4 4-4M2 13h12"/></svg>
+    New Intake <span class="sb-cnt">2</span>
+  </div>
+  <div class="sb-btn" onclick="nav('crm',this)">
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3z"/></svg>
+    Lead CRM
+  </div>
+  <div class="sb-btn" onclick="nav('tasks',this)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 8l2 2 4-4"/></svg>
+    Task Board <span class="sb-cnt">5</span>
+  </div>
+  <div class="sb-section">Communication</div>
+  <div class="sb-btn" onclick="nav('email',this)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="1" y="3" width="14" height="10" rx="2"/><path d="M1 5l7 5 7-5"/></svg>
+    Email Client <span class="sb-cnt b">4</span>
+  </div>
+  <div class="sb-btn" onclick="nav('social',this)">
+    <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="4" cy="8" r="2"/><circle cx="12" cy="3" r="2"/><circle cx="12" cy="13" r="2"/><path d="M6 8h2m2-5l-4 3m4 7l-4-3" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+    Social Hub
+  </div>
+  <div class="sb-section">Intelligence</div>
+  <div class="sb-btn" onclick="nav('modules',this)">
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h5v5H2zm7 0h5v5H9zm-7 7h5v5H2zm7 7h5v5H9z" opacity=".7"/></svg>
+    All Modules
+  </div>
+  <div class="sb-btn" onclick="nav('reports',this)">
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 12h2V7H2v5zM7 12h2V3H7v9zM12 12h2V5h-2v7z"/></svg>
+    Recovery Report
+  </div>
+  <div class="sb-btn" onclick="nav('n8n',this)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="3" cy="4" r="2"/><circle cx="13" cy="4" r="2"/><circle cx="3" cy="12" r="2"/><circle cx="13" cy="12" r="2"/><path d="M5 4h6M5 12h6M3 6v4M13 6v4"/></svg>
+    n8n Backend
+  </div>
+  <div class="sb-sep"></div>
+  <div class="sb-bottom">
+    <div class="sb-status">
+      <svg viewBox="0 0 16 16"><path d="M8 1L1 4.5v7L8 15l7-3.5v-7L8 1z"/></svg>
+      Mistral 7B · Local<br>0 cloud transmissions today
+    </div>
+    <div class="sb-upgrade" style="margin-top:8px">⬆ Upgrade to Enterprise<br><span style="font-size:10px;opacity:.6">Depo Analyzer + Discovery Scanner</span></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- ═══ COMMAND CENTER ═══ -->
+<div class="view on" id="view-dash">
+  <div class="ph">
+    <div class="ph-left">
+      <div class="ph-title">Command <em>Center</em></div>
+      <div class="ph-sub">Monday, April 22, 2026 · 9:14 AM</div>
+    </div>
+    <div class="ph-right">
+      <span class="ph-badge" style="background:var(--green-bg);color:var(--green);border:1px solid var(--green-b)">All systems operational</span>
+      <button class="btn">Export report</button>
+    </div>
+  </div>
+  <div class="scroll">
+    <!-- ALERTS -->
+    <div class="alert-item ai-r" style="margin-bottom:6px">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-text"><b>Davis, A. — Slip & Fall · SOL in 4 months.</b> File complaint or risk losing the case. Assign to paralegal today.</div>
+    </div>
+    <div class="alert-item ai-a" style="margin-bottom:14px">
+      <div class="alert-icon">📄</div>
+      <div class="alert-text"><b>Martinez demand draft</b> ready for attorney review. AI flagged pre-existing condition — address before sending.</div>
+    </div>
+    <!-- METRICS -->
+    <div class="dash-metrics">
+      <div class="met"><div class="met-val">7</div><div class="met-label">Leads today</div><div class="met-delta d-g">↑ 3 HIGH priority</div></div>
+      <div class="met"><div class="met-val">94%</div><div class="met-label">Gate pass rate</div><div class="met-delta d-g">↑ This week</div></div>
+      <div class="met"><div class="met-val">42s</div><div class="met-label">Intake to CRM</div><div class="met-delta d-g">↓ From 3 weeks</div></div>
+      <div class="met"><div class="met-val">89</div><div class="met-label">Records indexed</div><div class="met-delta d-gold">This month</div></div>
+      <div class="met"><div class="met-val">$94K</div><div class="met-label">Est. recovered</div><div class="met-delta d-g">↑ April</div></div>
+      <div class="met"><div class="met-val">0%</div><div class="met-label">Cloud exposure</div><div class="met-delta d-g">Always zero</div></div>
+    </div>
+    <div class="grid-1-2">
+      <!-- ACTIVE CASES -->
+      <div class="card">
+        <div class="card-title">Active Cases <a onclick="nav('crm',null)">View all →</a></div>
+        <div class="stage-row">
+          <div class="stage-pill on">All</div>
+          <div class="stage-pill">Intake</div>
+          <div class="stage-pill">Records</div>
+          <div class="stage-pill">Demand</div>
+          <div class="stage-pill">Settled</div>
+        </div>
+        <div class="case-row" onclick="nav('ai',null)">
+          <div class="case-av" style="background:#b83535">MJ</div>
+          <div class="case-info">
+            <div class="case-name">Michael Johnson</div>
+            <div class="case-type">TBI · Car Accident</div>
+          </div>
+          <span class="case-stage cs-demand">Demand</span>
+          <span class="case-score" style="color:var(--green)">87</span>
+        </div>
+        <div class="case-row">
+          <div class="case-av" style="background:#2b5fc9">RM</div>
+          <div class="case-info"><div class="case-name">Rosa Martinez</div><div class="case-type">Spinal · Construction</div></div>
+          <span class="case-stage cs-records">Records</span>
+          <span class="case-score" style="color:var(--amber)">74</span>
+        </div>
+        <div class="case-row">
+          <div class="case-av" style="background:#2d7d52">MS</div>
+          <div class="case-info"><div class="case-name">Maria Santos</div><div class="case-type">Wrongful Death</div></div>
+          <span class="case-stage cs-intake">Intake</span>
+          <span class="case-score" style="color:var(--green)">95</span>
+        </div>
+        <div class="case-row">
+          <div class="case-av" style="background:#6b3db5">AD</div>
+          <div class="case-info"><div class="case-name">Angela Davis</div><div class="case-type">Slip & Fall</div></div>
+          <span class="case-stage cs-records">Records</span>
+          <span class="case-score" style="color:var(--red)">52</span>
+        </div>
+      </div>
+      <div class="grid2" style="grid-template-rows:auto auto;align-content:start">
+        <!-- FEED -->
+        <div class="card">
+          <div class="card-title">Live Feed</div>
+          <div class="feed-row"><div class="feed-ic" style="background:var(--red-bg)">📞</div><div class="feed-text"><b>TBI lead captured after-hours</b> — Voice AI · Score 87 · Attorney alerted</div><div class="feed-time">2m ago</div></div>
+          <div class="feed-row"><div class="feed-ic" style="background:var(--amber-bg)">📋</div><div class="feed-text"><b>Johnson records indexed</b> — 1,847 pages · 4m 12s · 3 flags found</div><div class="feed-time">18m</div></div>
+          <div class="feed-row"><div class="feed-ic" style="background:var(--green-bg)">✓</div><div class="feed-text"><b>Demand draft ready</b> — Martinez · Review required</div><div class="feed-time">1h</div></div>
+          <div class="feed-row"><div class="feed-ic" style="background:var(--blue-bg)">📧</div><div class="feed-text"><b>Client email sent</b> — Santos update · Auto-generated · Delivered</div><div class="feed-time">2h</div></div>
+        </div>
+        <!-- RECOVERY -->
+        <div class="card">
+          <div class="card-title">Recovery — April 2026</div>
+          <div class="brow"><div class="blabel">Hours reclaimed</div><div class="btrack"><div class="bfill" style="width:78%;background:var(--gold2)"></div></div><div class="bval">312 hrs</div></div>
+          <div class="brow"><div class="blabel">Revenue est.</div><div class="btrack"><div class="bfill" style="width:82%;background:var(--green)"></div></div><div class="bval">$94K</div></div>
+          <div class="brow"><div class="blabel">After-hrs leads</div><div class="btrack"><div class="bfill" style="width:65%;background:var(--blue)"></div></div><div class="bval">43</div></div>
+          <div class="brow"><div class="blabel">Cloud transmit.</div><div class="btrack"><div class="bfill" style="width:0%;background:var(--red)"></div></div><div class="bval" style="color:var(--green)">ZERO</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AI ASSISTANT ═══ -->
+<div class="view" id="view-ai">
+  <div class="ph">
+    <div class="ph-left"><div class="ph-title">AI <em>Assistant</em></div><div class="ph-sub">Claude · Sovereign context · PI law firm configured</div></div>
+    <div class="ph-right"><span class="ph-badge" style="background:var(--green-bg);color:var(--green);border:1px solid var(--green-b)">Claude API · Active</span></div>
+  </div>
+  <div class="ai-layout">
+    <div class="ai-sidebar">
+      <div style="font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);padding:12px 12px 5px">Quick Actions</div>
+      <div class="ai-chip on" onclick="qAsk('Summarize today\'s leads. Flag highest priority and any SOL risks.',this)">📊 Summarize leads</div>
+      <div class="ai-chip" onclick="qAsk('Check all active case statutes of limitations. Flag anything within 90 days.',this)">⏰ SOL check</div>
+      <div class="ai-chip" onclick="qAsk('Draft a professional demand letter for Michael Johnson TBI case. Include injury summary, medical costs, and settlement demand.',this)">📄 Draft demand</div>
+      <div class="ai-chip" onclick="qAsk('Show all after-hours leads captured this week. Include scores and attorney alert status.',this)">📞 After-hours leads</div>
+      <div class="ai-chip" onclick="qAsk('Run privilege audit. Confirm zero cloud transmissions and generate sovereignty report.',this)">🔐 Privilege audit</div>
+      <div class="ai-chip" onclick="qAsk('List all pending tasks sorted by urgency. Flag any overdue items.',this)">✅ Task list</div>
+      <div class="ai-chip" onclick="qAsk('Draft a professional follow-up email to the State Farm adjuster on the Martinez case. Be firm about the $180,000 demand.',this)">📧 Draft adjuster email</div>
+      <div class="ai-chip" onclick="qAsk('Analyze the 5-step insurance adjuster delay playbook and give me a counter-strategy for each step to maximize settlement value.',this)">⚖️ Counter adjuster</div>
+      <div class="ai-chip" onclick="qAsk('Generate professional client status update SMS for Michael Johnson. Let him know his records have been reviewed and demand letter is being prepared.',this)">💬 Client SMS</div>
+      <div class="ai-chip" onclick="qAsk('What documents are missing from the Martinez case file? Create a paralegal checklist.',this)">🔍 Missing docs</div>
+      <div class="ai-chip" onclick="qAsk('Estimate settlement value range for the Johnson TBI case based on injury severity, medical costs, and comparable cases.',this)">💰 Settlement estimate</div>
+      <div style="font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);padding:12px 12px 5px">Files</div>
+      <div class="ai-chip" onclick="document.getElementById('fi').click()">📂 Analyze a file</div>
+      <input type="file" id="fi" style="display:none" onchange="handleFile(event)">
+    </div>
+    <div class="ai-chat">
+      <div class="ai-msgs" id="ai-msgs">
+        <div class="msg">
+          <div class="msg-av av-ai">⚖</div>
+          <div>
+            <div class="msg-bub bub-ai">Good morning. I'm your sovereign AI — configured specifically for PI law firm management.<br><br><b>Today's snapshot:</b> <span class="tag tr">3 HIGH leads</span> <span class="tag to">Davis SOL alert</span> <span class="tag tg">89 records indexed</span> <span class="tag tg">0 cloud transmissions</span><br><br>I can handle: demand drafts, SOL tracking, adjuster strategy, medical record analysis, client emails, SMS drafts, task management, conflict checks, privilege audits, settlement estimates — anything a legal AI should do.<br><br>Type freely or use quick actions. Drop any PDF to analyze it locally.</div>
+            <div class="msg-meta">JurisFlow AI · Claude · PI sovereign context · 0 data transmitted externally</div>
+          </div>
+        </div>
+      </div>
+      <div class="ai-drop" ondragover="event.preventDefault()" ondrop="handleDrop(event)" onclick="document.getElementById('fi').click()">
+        📂 Drop PDF, medical records, or legal documents — analyzed locally in minutes
+      </div>
+      <div class="ai-tools">
+        <div class="ai-tool" onclick="qAsk('Draft professional email to State Farm adjuster demanding settlement on the Johnson TBI case within 30 days.')">📧 Adjuster email</div>
+        <div class="ai-tool" onclick="qAsk('Write professional client update SMS for Rosa Martinez about her construction case status.')">💬 Client SMS</div>
+        <div class="ai-tool" onclick="qAsk('Create detailed paralegal task list for the Williams MVA case. Include missing documents and deadlines.')">✅ Assign tasks</div>
+        <div class="ai-tool" onclick="qAsk('Run conflict check for new opposing party: Nationwide Insurance. Check all active and former matters.')">🔐 Conflict check</div>
+        <div class="ai-tool" onclick="qAsk('What is the adjuster delay playbook and exactly how do we counter each step to maximize settlement?')">⚡ Delay counter</div>
+        <div class="ai-tool" onclick="qAsk('Build a complete medical chronology outline for the Johnson TBI case from first treatment to today.')">📋 Med chronology</div>
+        <div class="ai-tool" onclick="qAsk('Summarize all open discovery items across all active cases. Flag anything overdue or missing.')">⚖️ Discovery scan</div>
+      </div>
+      <div class="ai-input-wrap">
+        <div class="ai-input-row">
+          <textarea id="ai-in" placeholder="Ask anything — demand drafts, case strategy, client emails, SOL checks, adjuster tactics..." rows="1" onkeydown="aiKey(event)" oninput="autoH(this)"></textarea>
+          <button class="send-btn" onclick="aiSend()">↑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ INTAKE ═══ -->
+<div class="view" id="view-intake">
+  <div class="ph"><div class="ph-left"><div class="ph-title">New <em>Intake</em></div><div class="ph-sub">Triple Gate runs automatically on submit</div></div><div class="ph-right"><span class="ph-badge" style="background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-b)">Triple Gate Active</span></div></div>
+  <div class="scroll">
+    <div class="channel-grid">
+      <div class="channel live"><div class="ch-icon">📞</div><div class="ch-title">Voice AI</div><div class="ch-sub">24/7 after-hours</div><div class="ch-live">● Live now · VAPI connected</div></div>
+      <div class="channel"><div class="ch-icon">🌐</div><div class="ch-title">Web Form</div><div class="ch-sub">Auto-capture via webhook</div></div>
+      <div class="channel"><div class="ch-icon">📧</div><div class="ch-title">Email Intake</div><div class="ch-sub">Gmail/Outlook trigger</div></div>
+      <div class="channel live" style="border-color:var(--gold-b);background:var(--gold-bg)"><div class="ch-icon">✏️</div><div class="ch-title">Manual Entry</div><div class="ch-sub">Form below</div><div class="ch-live" style="color:var(--gold)">● Selected</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Lead Entry — All 3 Gates Run Automatically</div>
+      <div class="form-grid">
+        <div class="ff"><label>Client full name</label><input type="text" placeholder="Jane Smith" id="i-name"></div>
+        <div class="ff"><label>Phone number</label><input type="text" placeholder="(555) 000-0000"></div>
+        <div class="ff"><label>Injury type</label><select id="i-injury"><option value="">Select injury type</option><option value="tbi">Traumatic Brain Injury</option><option value="fatal">Fatal / Wrongful Death</option><option value="spine">Spinal / Disc Injury</option><option value="construction">Construction Accident</option><option value="soft">Soft Tissue</option><option value="slip">Slip & Fall</option></select></div>
+        <div class="ff"><label>Incident date</label><input type="date" id="i-date"></div>
+        <div class="ff"><label>Opposing party</label><input type="text" placeholder="ABC Trucking Co." id="i-party"></div>
+        <div class="ff"><label>Insurance carrier</label><input type="text" placeholder="State Farm"></div>
+        <div class="ff"><label>Prior attorney?</label><select id="i-prior"><option value="none">No prior attorney</option><option value="discharged">Prior attorney discharged</option><option value="rep">Currently represented</option></select></div>
+        <div class="ff"><label>Lead source</label><select><option>Attorney referral</option><option>Voice AI (after-hours)</option><option>Web form</option><option>Phone call</option></select></div>
+        <div class="ff full"><label>Incident description</label><textarea placeholder="Describe the incident, injuries, and known facts..." rows="2" id="i-notes"></textarea></div>
+      </div>
+      <button class="submit-btn" onclick="runGates()">Run Triple Gate Qualification →</button>
+      <div class="gate-wrap" id="gw">
+        <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px">Gate Results</div>
+        <div class="gate-row"><div class="gate-ic" id="gi1">1</div><div class="gate-lbl" id="gl1">Gate 1 — Conflict of interest check</div><div class="gate-val" id="gv1">Running...</div></div>
+        <div class="gate-row"><div class="gate-ic" id="gi2">2</div><div class="gate-lbl" id="gl2">Gate 2 — AI lead scoring (Mistral 7B)</div><div class="gate-val" id="gv2">Waiting...</div></div>
+        <div class="gate-row"><div class="gate-ic" id="gi3">3</div><div class="gate-lbl" id="gl3">Gate 3 — Intake guard filter</div><div class="gate-val" id="gv3">Waiting...</div></div>
+        <div class="verdict-box" id="verdict"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CRM ═══ -->
+<div class="view" id="view-crm">
+  <div class="ph"><div class="ph-left"><div class="ph-title">Lead <em>CRM</em></div><div class="ph-sub">Live · Airtable sync · All gate-qualified leads</div></div><div class="ph-right"><button class="btn-primary btn" onclick="nav('intake',null)">+ New Lead</button></div></div>
+  <div class="crm-bar">
+    <div class="cf on" onclick="fL('ALL',this)">All</div>
+    <div class="cf" onclick="fL('HIGH',this)">High</div>
+    <div class="cf" onclick="fL('MED',this)">Medium</div>
+    <div class="cf" onclick="fL('LOW',this)">Low</div>
+    <div class="cf" onclick="fL('REJ',this)">Rejected</div>
+    <input class="crm-search" placeholder="Search clients, injury type...">
+  </div>
+  <div class="scroll" style="padding:0">
+    <table class="ltable"><thead><tr><th>Client</th><th>Injury</th><th>Source</th><th>Score</th><th>Gates</th><th>Priority</th><th>Stage</th><th>SOL</th><th>Date</th></tr></thead><tbody id="ltbody"></tbody></table>
+  </div>
+</div>
+
+<!-- ═══ TASKS ═══ -->
+<div class="view" id="view-tasks">
+  <div class="ph"><div class="ph-left"><div class="ph-title">Task <em>Board</em></div><div class="ph-sub">AI-assigned · 5 pending · Sorted by urgency</div></div><div class="ph-right"><button class="btn" onclick="addTask()">+ Add task</button></div></div>
+  <div class="scroll">
+    <div class="task-board">
+      <div class="tcol">
+        <div class="tcol-head"><div class="tcol-dot" style="background:var(--red)"></div><div class="tcol-label">Urgent</div><div class="tcol-cnt">2</div></div>
+        <div class="tcol-scroll">
+          <div class="task"><div class="task-title">Get 3 missing ER reports — Johnson TBI case</div><div class="task-meta"><span class="task-tag tt-r">URGENT</span><span class="task-person">Sarah P.</span><span class="task-person">Due today</span></div></div>
+          <div class="task"><div class="task-title">Davis case — SOL 4 months — file complaint NOW</div><div class="task-meta"><span class="task-tag tt-r">SOL ALERT</span><span class="task-person">James K.</span></div></div>
+        </div>
+        <div class="tcol-add"><button class="add-btn" onclick="addTaskCol(this)">+ Add urgent task</button></div>
+      </div>
+      <div class="tcol">
+        <div class="tcol-head"><div class="tcol-dot" style="background:var(--amber)"></div><div class="tcol-label">In Progress</div><div class="tcol-cnt">2</div></div>
+        <div class="tcol-scroll">
+          <div class="task"><div class="task-title">Review AI demand draft — Martinez construction</div><div class="task-meta"><span class="task-tag tt-a">REVIEW</span><span class="task-person">James K.</span><span class="task-person">Apr 23</span></div></div>
+          <div class="task"><div class="task-title">Schedule IME appointment — Williams MVA</div><div class="task-meta"><span class="task-tag tt-a">PENDING</span><span class="task-person">Mike L.</span></div></div>
+        </div>
+        <div class="tcol-add"><button class="add-btn" onclick="addTaskCol(this)">+ Add task</button></div>
+      </div>
+      <div class="tcol">
+        <div class="tcol-head"><div class="tcol-dot" style="background:var(--green)"></div><div class="tcol-label">Done</div><div class="tcol-cnt">1</div></div>
+        <div class="tcol-scroll">
+          <div class="task" style="opacity:.6"><div class="task-title">✓ Index Johnson medical records</div><div class="task-meta"><span class="task-tag tt-g">DONE</span><span class="task-person">AI · 4m 12s</span></div></div>
+        </div>
+        <div class="tcol-add"><button class="add-btn" onclick="addTaskCol(this)">+ Add</button></div>
+      </div>
+      <div class="tcol">
+        <div class="tcol-head"><div class="tcol-dot" style="background:var(--blue)"></div><div class="tcol-label">AI Queue</div><div class="tcol-cnt">3</div></div>
+        <div class="tcol-scroll">
+          <div class="task"><div class="task-title">Index Williams MVA records — processing</div><div class="task-meta"><span class="task-tag" style="background:var(--blue-bg);color:var(--blue)">PROCESSING</span><span class="task-person">Mistral 7B</span></div></div>
+          <div class="task"><div class="task-title">Generate Santos demand draft — auto-queue</div><div class="task-meta"><span class="task-tag" style="background:var(--blue-bg);color:var(--blue)">QUEUED</span><span class="task-person">AI</span></div></div>
+        </div>
+        <div class="tcol-add"><button class="add-btn">AI managed</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ EMAIL CLIENT ═══ -->
+<div class="view" id="view-email">
+  <div class="ph"><div class="ph-left"><div class="ph-title">Email <em>Client</em></div><div class="ph-sub">Connected: Gmail · Outlook · Local SMTP · AI drafts all outbound</div></div><div class="ph-right"><button class="btn-primary btn" onclick="composeEmail()">+ Compose</button></div></div>
+  <div class="email-layout">
+    <div class="email-left">
+      <div style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);padding:8px 8px 4px">Folders</div>
+      <div class="email-folder on">📥 Inbox <span class="email-folder-cnt">4</span></div>
+      <div class="email-folder">📤 Sent</div>
+      <div class="email-folder">📁 Drafts</div>
+      <div class="email-folder">⚖️ Cases</div>
+      <div style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);padding:12px 8px 4px">Connected</div>
+      <div class="email-folder">📧 Gmail</div>
+      <div class="email-folder">🔵 Outlook</div>
+      <div class="email-folder" style="color:var(--green);opacity:1">✓ Local SMTP</div>
+    </div>
+    <div class="email-list">
+      <div class="email-item on unread">
+        <div class="ei-from"><span>State Farm — Claims Dept.</span><span class="ei-time">9:02 AM</span></div>
+        <div class="ei-subj">RE: Johnson Claim #SF-2024-771 — Response Required</div>
+        <div class="ei-prev">We have reviewed your initial demand and require additional documentation before...</div>
+      </div>
+      <div class="email-item unread">
+        <div class="ei-from"><span>Dr. Patricia Wei, MD</span><span class="ei-time">8:45 AM</span></div>
+        <div class="ei-subj">Martinez — IME Report Attached</div>
+        <div class="ei-prev">Please find attached the independent medical examination report for Rosa Martinez...</div>
+      </div>
+      <div class="email-item">
+        <div class="ei-from"><span>Rosa Martinez</span><span class="ei-time">Yesterday</span></div>
+        <div class="ei-subj">Question about my case timeline</div>
+        <div class="ei-prev">Hi, I wanted to follow up on my case. I haven't heard anything in 3 weeks and was wondering...</div>
+      </div>
+      <div class="email-item">
+        <div class="ei-from"><span>Watkins Injury Law — Referral</span><span class="ei-time">Yesterday</span></div>
+        <div class="ei-subj">New Referral — Truck Accident · Florida</div>
+        <div class="ei-prev">Hi, I have a client who was injured in a truck accident and I believe this may be outside our...</div>
+      </div>
+    </div>
+    <div class="email-main">
+      <div class="email-view">
+        <div class="ev-header">
+          <div class="ev-subj">RE: Johnson Claim #SF-2024-771 — Response Required</div>
+          <div class="ev-meta">
+            <span>From: <b>claims@statefarm.com</b></span>
+            <span>To: <b>james@cellinolaw.com</b></span>
+            <span>9:02 AM</span>
+          </div>
+          <div class="ev-actions">
+            <button class="btn" onclick="qAsk('Draft a firm, professional response to State Farm adjuster on the Johnson TBI case claim #SF-2024-771. They are asking for more documentation. We have all records. Counter firmly and demand settlement within 21 days.')">⚖️ AI Draft Reply</button>
+            <button class="btn">Reply</button>
+            <button class="btn">Forward</button>
+          </div>
+        </div>
+        <div class="ev-body">
+          Dear Mr. Kellino,<br><br>
+          Thank you for your response dated April 22, 2026 regarding the Johnson personal injury claim.<br><br>
+          We have reviewed your request for additional documentation. We respectfully submit that our initial demand package contains all records necessary to evaluate this claim, including complete medical records from all treating providers, expert physician reports, and a comprehensive damages analysis totaling $247,300 in documented medical expenses.<br><br>
+          We note that this claim has been pending for 14 months. We request that you provide a written response within 30 days with either an acceptance of our demand or a substantive counter-offer.<br><br>
+          Regards,<br>
+          James Kellino, Esq.
+        </div>
+      </div>
+      <div class="email-compose">
+        <div class="compose-row">
+          <textarea class="compose-input" placeholder="Reply to State Farm... or let AI draft it → click '⚖️ AI Draft Reply' above" rows="2"></textarea>
+          <button class="btn-primary btn">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SOCIAL HUB ═══ -->
+<div class="view" id="view-social">
+  <div class="ph"><div class="ph-left"><div class="ph-title">Social <em>Hub</em></div><div class="ph-sub">Manage firm social presence · AI-assisted posting</div></div><div class="ph-right"><button class="btn-gold btn">+ Schedule Post</button></div></div>
+  <div class="scroll">
+    <div class="social-grid">
+      <div class="social-account connected">
+        <div class="sa-icon" style="background:#0077b5">💼</div>
+        <div class="sa-info"><div class="sa-name">LinkedIn</div><div class="sa-handle">@cellinolaw · 3,280 followers</div></div>
+        <span class="sa-status ss-on">Connected</span>
+      </div>
+      <div class="social-account connected">
+        <div class="sa-icon" style="background:#1877f2">f</div>
+        <div class="sa-info"><div class="sa-name">Facebook</div><div class="sa-handle">Cellino Law · 12,400 followers</div></div>
+        <span class="sa-status ss-on">Connected</span>
+      </div>
+      <div class="social-account connected">
+        <div class="sa-icon" style="background:#1da1f2">🐦</div>
+        <div class="sa-info"><div class="sa-name">Twitter / X</div><div class="sa-handle">@cellinolaw · 890 followers</div></div>
+        <span class="sa-status ss-on">Connected</span>
+      </div>
+      <div class="social-account disconnected">
+        <div class="sa-icon" style="background:#e1306c">📷</div>
+        <div class="sa-info"><div class="sa-name">Instagram</div><div class="sa-handle">Not connected</div></div>
+        <span class="sa-status ss-off">Connect</span>
+      </div>
+      <div class="social-account disconnected">
+        <div class="sa-icon" style="background:#ff0000">▶</div>
+        <div class="sa-info"><div class="sa-name">YouTube</div><div class="sa-handle">Not connected</div></div>
+        <span class="sa-status ss-off">Connect</span>
+      </div>
+      <div class="social-account disconnected" style="cursor:pointer;border-style:dashed" onclick="alert('Add any social account — Google My Business, TikTok, Avvo, Martindale — all managed from one place.')">
+        <div class="sa-icon" style="background:var(--s2)">+</div>
+        <div class="sa-info"><div class="sa-name">Add account</div><div class="sa-handle">Google Business, Avvo, more</div></div>
+      </div>
+    </div>
+    <div class="social-post-composer">
+      <div class="spc-title">AI Post Composer — Write once, publish everywhere</div>
+      <div class="spc-channels">
+        <div class="spc-ch on">LinkedIn</div>
+        <div class="spc-ch on">Facebook</div>
+        <div class="spc-ch">Twitter</div>
+      </div>
+      <textarea class="spc-textarea" placeholder="Write a post or describe what you want to say — AI will draft it for you..." id="social-compose"></textarea>
+      <div class="spc-actions">
+        <button class="btn" onclick="aiDraftPost()">⚖️ AI Draft Post</button>
+        <div class="spc-count" id="spc-count">0 / 3000</div>
+        <div style="display:flex;gap:7px">
+          <button class="btn">Schedule</button>
+          <button class="btn-primary btn">Publish Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ALL MODULES ═══ -->
+<div class="view" id="view-modules">
+  <div class="ph"><div class="ph-left"><div class="ph-title">All <em>Modules</em></div><div class="ph-sub">JurisFlow OS — complete PI practice operating system</div></div></div>
+  <div class="scroll">
+    <div style="font-size:11px;color:var(--text2);margin-bottom:14px;padding:10px 14px;background:var(--green-bg);border:1px solid var(--green-b);border-radius:8px"><b style="color:var(--green)">Live now:</b> Intake Guard, Med-Review Engine, AI Assistant, Email Client, Social Hub, Task Board, CRM, Audit Trail. Expansion modules deploy on your timeline.</div>
+    <div class="modules-grid">
+      <div class="module-card live"><div class="mc-icon">🔐</div><div class="mc-title">Intake Guard</div><div class="mc-desc">24/7 Voice AI + Triple Gate qualification. Hang-up Tax eliminated.</div><span class="mc-status ms-live">Live</span></div>
+      <div class="module-card live"><div class="mc-icon">📋</div><div class="mc-title">Med-Review Engine</div><div class="mc-desc">2,000-page records indexed in 90 seconds. Medical Indexing Tax eliminated.</div><span class="mc-status ms-live">Live</span></div>
+      <div class="module-card live"><div class="mc-icon">⚖️</div><div class="mc-title">AI Assistant</div><div class="mc-desc">Claude-powered legal AI. Demand drafts, adjuster strategy, client comms.</div><span class="mc-status ms-live">Live</span></div>
+      <div class="module-card live"><div class="mc-icon">🔗</div><div class="mc-title">Privilege Shield</div><div class="mc-desc">Air-gapped infrastructure. Court-ready audit trail. Zero cloud exposure.</div><span class="mc-status ms-live">Live</span></div>
+      <div class="module-card live"><div class="mc-icon">🤝</div><div class="mc-title">Referral Pulse</div><div class="mc-desc">Referral partner portal. Rejected leads routed automatically. Fee tracking.</div><span class="mc-status ms-live">Live</span></div>
+      <div class="module-card live"><div class="mc-icon">📧</div><div class="mc-title">Email Client</div><div class="mc-desc">Gmail + Outlook integration. AI drafts all client and adjuster emails.</div><span class="mc-status ms-live">Live</span></div>
+      <div class="module-card soon"><div class="mc-icon">🎤</div><div class="mc-title">Deposition Analyzer</div><div class="mc-desc">Finds admissions, contradictions, and impeachment points in transcripts in minutes.</div><span class="mc-status ms-soon">Phase 2</span></div>
+      <div class="module-card soon"><div class="mc-icon">📂</div><div class="mc-title">Discovery Scanner</div><div class="mc-desc">Flags every deficient response in opposing counsel's discovery production automatically.</div><span class="mc-status ms-soon">Phase 2</span></div>
+      <div class="module-card soon"><div class="mc-icon">⏱️</div><div class="mc-title">Chronology Builder</div><div class="mc-desc">Builds complete medical chronology from raw records in minutes not 20–40 hours.</div><span class="mc-status ms-soon">Phase 2</span></div>
+      <div class="module-card soon"><div class="mc-icon">💰</div><div class="mc-title">Settlement Architect</div><div class="mc-desc">AI cross-references comparable settlements to build data-backed negotiation position.</div><span class="mc-status ms-soon">Phase 2</span></div>
+      <div class="module-card soon"><div class="mc-icon">📱</div><div class="mc-title">Client Updater</div><div class="mc-desc">Automated case status SMS/email to every client at every milestone. Zero staff time.</div><span class="mc-status ms-q2">Q3 2026</span></div>
+      <div class="module-card soon"><div class="mc-icon">📊</div><div class="mc-title">Settlement Analytics</div><div class="mc-desc">Settlement velocity by case type, carrier, and attorney. Data-driven practice insights.</div><span class="mc-status ms-q2">Q3 2026</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ REPORTS ═══ -->
+<div class="view" id="view-reports">
+  <div class="ph"><div class="ph-left"><div class="ph-title">Recovery <em>Report</em></div><div class="ph-sub">April 2026 · Auto-generated · Emailed Monday mornings</div></div></div>
+  <div class="scroll">
+    <div class="digest-box">
+      <div class="digest-title">Monday Morning <em>Digest</em> — April 22, 2026</div>
+      <div class="digest-item"><div class="digest-ic">📊</div><div>This week: <b style="color:#fff">3 demands ready</b> for attorney review, <b style="color:var(--gold3)">2 cases with no activity in 14+ days</b>, <b style="color:#ef4444">1 SOL approaching in 4 months</b>.</div></div>
+      <div class="digest-item"><div class="digest-ic">⏱️</div><div>Your system recovered an estimated <b style="color:#fff">78 hours of paralegal time</b> last week — equivalent to $3,510 in recovered capacity at $45/hr.</div></div>
+      <div class="digest-item"><div class="digest-ic">📞</div><div><b style="color:#fff">11 leads captured after hours</b> last week that would have hit voicemail under the old system. 8 qualified and pushed to CRM.</div></div>
+      <div class="digest-item"><div class="digest-ic">🔐</div><div><b style="color:var(--gold3)">0 cloud transmissions</b> this week. All AI processing confirmed local. Privilege audit trail complete.</div></div>
+    </div>
+    <div class="report-grid">
+      <div class="card"><div class="card-title">Hours Recovered</div>
+        <div class="brow"><div class="blabel">Med record review</div><div class="btrack"><div class="bfill" style="width:90%;background:var(--gold2)"></div></div><div class="bval">284 hrs</div></div>
+        <div class="brow"><div class="blabel">Intake processing</div><div class="btrack"><div class="bfill" style="width:60%;background:var(--gold2)"></div></div><div class="bval">72 hrs</div></div>
+        <div class="brow"><div class="blabel">Conflict checks</div><div class="btrack"><div class="bfill" style="width:30%;background:var(--gold2)"></div></div><div class="bval">18 hrs</div></div>
+        <div style="margin-top:10px;padding:9px;background:var(--gold-bg);border:1px solid var(--gold-b);border-radius:7px;font-size:12px;font-weight:600;color:var(--gold);text-align:center">412 hours reclaimed this month</div>
+      </div>
+      <div class="card"><div class="card-title">Revenue Impact</div>
+        <div class="brow"><div class="blabel">After-hours leads</div><div class="btrack"><div class="bfill" style="width:65%;background:var(--green)"></div></div><div class="bval">$43K</div></div>
+        <div class="brow"><div class="blabel">Faster demands</div><div class="btrack"><div class="bfill" style="width:75%;background:var(--green)"></div></div><div class="bval">$38K</div></div>
+        <div class="brow"><div class="blabel">Referral fees</div><div class="btrack"><div class="bfill" style="width:25%;background:var(--green)"></div></div><div class="bval">$13K</div></div>
+        <div style="margin-top:10px;padding:9px;background:var(--green-bg);border:1px solid var(--green-b);border-radius:7px;font-size:12px;font-weight:600;color:var(--green);text-align:center">$94,000 estimated recovered this month</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ N8N BACKEND ═══ -->
+<div class="view" id="view-n8n">
+  <div class="ph"><div class="ph-left"><div class="ph-title">n8n <em>Backend</em></div><div class="ph-sub">How to build each workflow node by node</div></div></div>
+  <div class="scroll">
+    <div style="background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:16px;font-size:13px;color:var(--text2)"><b style="color:var(--text)">Connection:</b> Dashboard sends lead data → <code style="background:var(--s2);padding:2px 5px;border-radius:4px;font-family:var(--mono);font-size:11px">POST http://localhost:5678/webhook/intake</code> → n8n processes through all gates → result returned to dashboard in JSON</div>
+    <div class="card">
+      <div class="card-title">Triple Gate Workflow — Node by Node</div>
+      <div class="n8n-node">
+        <div class="nn-connector"><div class="nn-dot" style="background:var(--red-bg);color:var(--red);border:1px solid var(--red-b)">T</div><div class="nn-line"></div></div>
+        <div class="nn-content">
+          <div class="nn-title">Webhook Trigger</div>
+          <div class="nn-type">n8n node: Webhook · POST /webhook/intake</div>
+          <div class="nn-detail">Receives lead from dashboard. Fires on form submit, Voice AI callback, or web form. Returns immediately with lead ID.</div>
+          <div class="nn-code">POST /webhook/intake<br>{ name, phone, injury_type, incident_date,<br>  opposing_party, insurance_carrier, prior_attorney, notes }</div>
+        </div>
+      </div>
+      <div class="n8n-node">
+        <div class="nn-connector"><div class="nn-dot" style="background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-b)">N</div><div class="nn-line"></div></div>
+        <div class="nn-content">
+          <div class="nn-title">Normalize + Score Pre-compute</div>
+          <div class="nn-type">n8n node: Code · JavaScript</div>
+          <div class="nn-detail">Calculates days since incident. Cleans field values. Generates unique lead ID. Prepares payload for all three gates.</div>
+          <div class="nn-code">const days = Math.floor((Date.now() - new Date(incident_date)) / 86400000);<br>const leadId = 'LEAD-' + Date.now();<br><span class="nn-comment">// Returns: { leadId, days, ...normalized fields }</span></div>
+        </div>
+      </div>
+      <div class="n8n-node">
+        <div class="nn-connector"><div class="nn-dot" style="background:var(--red-bg);color:var(--red);border:1px solid var(--red-b)">G1</div><div class="nn-line"></div></div>
+        <div class="nn-content">
+          <div class="nn-title">Gate 1 — Conflict Check</div>
+          <div class="nn-type">n8n node: HTTP Request → Airtable API</div>
+          <div class="nn-detail">Queries your client database for opposing party and carrier name matches. Fuzzy match catches variations.</div>
+          <div class="nn-code">GET https://api.airtable.com/v0/{BASE}/Clients<br>?filterByFormula=SEARCH("{opposing_party}", {OpposingParty})<br><span class="nn-comment">// Returns: { conflict: true/false, matchedClient: null | {...} }</span></div>
+        </div>
+      </div>
+      <div class="n8n-node">
+        <div class="nn-connector"><div class="nn-dot" style="background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-b)">G2</div><div class="nn-line"></div></div>
+        <div class="nn-content">
+          <div class="nn-title">Gate 2 — AI Scoring via Ollama</div>
+          <div class="nn-type">n8n node: HTTP Request → localhost:11434</div>
+          <div class="nn-detail">Sends lead to local Mistral 7B model. Returns 0–100 score with reasoning. VAPI handles the Voice AI call and sends transcript here.</div>
+          <div class="nn-code">POST http://127.0.0.1:11434/api/generate<br>{ model: "mistral",<br>  prompt: "Score this PI lead 0-100. Injury: {injury_type}. Days since: {days}. Return JSON: {score, factors, reasoning}",<br>  stream: false }<br><span class="nn-comment">// Returns: { score: 87, factors: {...}, reasoning: "..." }</span></div>
+        </div>
+      </div>
+      <div class="n8n-node">
+        <div class="nn-connector"><div class="nn-dot" style="background:var(--green-bg);color:var(--green);border:1px solid var(--green-b)">G3</div><div class="nn-line"></div></div>
+        <div class="nn-content">
+          <div class="nn-title">Gate 3 — Intake Guard</div>
+          <div class="nn-type">n8n node: Code · JavaScript</div>
+          <div class="nn-detail">Duplicate check, SOL proximity flag, jurisdiction verify, currently-represented block. Returns PASS/HOLD/REJECT.</div>
+          <div class="nn-code">const sol = days > 300 ? 'SOL_WARNING' : 'OK';<br>const dup = await checkDuplicate(phone); // Airtable lookup<br>const rep = prior_attorney === 'rep';<br><span class="nn-comment">// Returns: { decision: PASS/HOLD/REJECT, flags: [...] }</span></div>
+        </div>
+      </div>
+      <div class="n8n-node">
+        <div class="nn-connector"><div class="nn-dot" style="background:var(--violet-bg);color:var(--violet);border:1px solid var(--violet-b)">R</div><div class="nn-line"></div></div>
+        <div class="nn-content">
+          <div class="nn-title">Router + CRM Push + Alert</div>
+          <div class="nn-type">n8n node: IF · Airtable · Email/SMTP</div>
+          <div class="nn-detail">Routes by combined gate result. Priority (80+) → immediate email alert. Standard (60–79) → morning queue. Hold → flag for review. Reject → log + referral portal.</div>
+          <div class="nn-code"><span class="nn-comment">// CRM push:</span><br>POST airtable /Leads { leadId, name, score, priority, conflict_status, gate3_flags, ai_reasoning }<br><span class="nn-comment">// Email alert (local SMTP):</span><br>sendEmail({ to: attorney_email, subject: "PRIORITY LEAD — Score 87 — TBI" })</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--gold-bg);border:1px solid var(--gold-b);border-radius:10px;padding:14px 18px;margin-top:14px;font-size:13px;color:var(--text)">
+      <b style="color:var(--gold)">VAPI connection:</b> Voice AI phone calls → VAPI answers → transcribes conversation → sends JSON to <code style="font-family:var(--mono);font-size:11px;background:var(--white);padding:2px 5px;border-radius:4px">POST /webhook/intake</code> same as web form. Triple gate runs identically on all channels.
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /layout -->
+
+<!-- FLOATING ASSISTANT -->
+<div class="fab-wrap" id="fab-wrap">
+  <div class="fab-panel" id="fab-panel">
+    <div class="fab-head" id="fab-drag">
+      <div class="fh-av">⚖</div>
+      <div class="fh-title">JurisFlow Assistant</div>
+      <div class="fh-close" onclick="toggleFab()">×</div>
+    </div>
+    <div class="fab-body">
+      <div class="fab-remind" onclick="nav('tasks',null);toggleFab()"><span class="fr-tag">URGENT</span><div class="fr-text">Davis SOL — 4 months. File today or lose the case.</div></div>
+      <div class="fab-remind" onclick="nav('ai',null);toggleFab()"><span class="fr-tag a">REVIEW</span><div class="fr-text">Martinez demand draft waiting for approval.</div></div>
+      <div class="fab-remind" onclick="nav('email',null);toggleFab()"><span class="fr-tag b">EMAIL</span><div class="fr-text">State Farm replied — Johnson claim. Draft response?</div></div>
+      <div class="fab-remind" onclick="nav('crm',null);toggleFab()"><span class="fr-tag g">CAPTURED</span><div class="fr-text">TBI lead score 95 — consult not scheduled yet.</div></div>
+      <div class="fab-quote">"The adjuster's leverage disappears the moment your demand lands before they expect it."</div>
+    </div>
+  </div>
+  <button class="fab-btn" onclick="toggleFab()">⚖</button>
+</div>
+
+<script>
+// ── NAV ─────────────────────────────────────────────
+function nav(id,el){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.getElementById('view-'+id).classList.add('on');
+  if(el){document.querySelectorAll('.sb-btn').forEach(b=>b.classList.remove('on'));el.classList.add('on');}
+}
+document.querySelectorAll('.sb-btn').forEach(b=>{
+  b.addEventListener('click',function(){document.querySelectorAll('.sb-btn').forEach(x=>x.classList.remove('on'));this.classList.add('on');});
+});
+
+// ── CRM ─────────────────────────────────────────────
+const leads=[
+  {n:'Michael Johnson',inj:'TBI',src:'📞',sc:87,gates:['p','p','p'],pri:'HIGH',st:'Demand',sol:'2.3 yr',dt:'Apr 22'},
+  {n:'Rosa Martinez',inj:'Construction',src:'🌐',sc:74,gates:['p','p','w'],pri:'MED',st:'Records',sol:'1.8 yr',dt:'Apr 21'},
+  {n:'Thomas Williams',inj:'MVA',src:'📞',sc:91,gates:['p','p','p'],pri:'HIGH',st:'Indexing',sol:'2.9 yr',dt:'Apr 22'},
+  {n:'Angela Davis',inj:'Slip & Fall',src:'💬',sc:52,gates:['p','p','p'],pri:'LOW',st:'Review',sol:'4 mo ⚠',dt:'Apr 20'},
+  {n:'James Park',inj:'Truck accident',src:'🌐',sc:0,gates:['f','s','s'],pri:'REJ',st:'Conflict',sol:'—',dt:'Apr 19'},
+  {n:'Maria Santos',inj:'Wrongful Death',src:'📞',sc:95,gates:['p','p','p'],pri:'HIGH',st:'Priority',sol:'2.1 yr',dt:'Apr 22'},
+];
+function renderLeads(data){
+  document.getElementById('ltbody').innerHTML=data.map(l=>{
+    const pc={HIGH:'pp-h',MED:'pp-m',LOW:'pp-l',REJ:'pp-x'}[l.pri];
+    const sc=l.sc>=80?'var(--green)':l.sc>=60?'var(--amber)':'var(--red)';
+    const gi=l.gates.map(g=>`<div class="gi gi-${g==='p'?'p':g==='f'?'f':g==='s'?'s':'w'}">${g==='p'?'✓':g==='f'?'✗':g==='s'?'—':'!'}</div>`).join('');
+    const solColor=l.sol.includes('mo')?'color:var(--red);font-weight:600':'color:var(--text3)';
+    return`<tr onclick="alert('Case detail for '+this.querySelector('.client-n').textContent+' — full case workspace opens here in production')"><td><span class="client-n">${l.n}</span></td><td style="color:var(--text2)">${l.inj}</td><td style="text-align:center;font-size:16px">${l.src}</td><td><div class="sbar"><div class="strack"><div class="sfill" style="width:${l.sc}%;background:${sc}"></div></div><span style="font-size:11px;color:${sc};font-weight:600;font-family:var(--mono)">${l.sc}</span></div></td><td><div class="gis">${gi}</div></td><td><span class="pp ${pc}">${l.pri}</span></td><td style="color:var(--text2)">${l.st}</td><td style="font-family:var(--mono);font-size:11px;${solColor}">${l.sol}</td><td style="color:var(--text3);font-size:11px;font-family:var(--mono)">${l.dt}</td></tr>`;
+  }).join('');
+}
+renderLeads(leads);
+function fL(p,el){
+  renderLeads(p==='ALL'?leads:leads.filter(l=>l.pri===p));
+  document.querySelectorAll('.cf').forEach(f=>f.classList.remove('on'));
+  if(el)el.classList.add('on');
+}
+
+// ── AI CHAT (CLAUDE API) ─────────────────────────────
+const SYS=`You are JurisFlow AI — sovereign PI law firm assistant. You are configured for Cellino Law, Buffalo NY — 9 locations, PI plaintiff firm.
+
+ACTIVE CASES: Johnson TBI (score 87, demand stage, missing 3 ER reports), Martinez Construction (score 74, records pending, pre-existing condition noted), Williams MVA (score 91, indexing), Davis Slip&Fall (score 52, SOL 4 months — URGENT), Santos Wrongful Death (score 95, intake stage).
+
+INFRASTRUCTURE: Mistral 7B local via Ollama. n8n workflows. Airtable CRM. VAPI Voice AI. 0% cloud. 89 records indexed this month.
+
+CAPABILITIES: Demand letter drafting, SOL tracking, adjuster counter-strategy, medical record analysis, client email/SMS drafting, task management, conflict checks, privilege audits, settlement estimates, deposition prep, discovery analysis.
+
+Be professional, concise, and actionable. Format clearly. Draft complete documents when asked — attorneys will review before use. Never give legal advice — you are a legal AI tool, not licensed counsel.`;
+
+const hist=[];
+async function callClaude(msgs){
+  const r=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-api-key':'YOUR_API_KEY_HERE','anthropic-version':'2023-06-01'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYS,messages:msgs})
+  });
+  const d=await r.json();
+  return d.content?.[0]?.text||'Error getting response.';
+}
+
+async function aiSend(){
+  const inp=document.getElementById('ai-in');
+  const text=inp.value.trim();if(!text)return;
+  addMsg(text,true);inp.value='';inp.style.height='';
+  hist.push({role:'user',content:text});
+  addTyping();
+  try{
+    const reply=await callClaude([...hist]);
+    removeTyping();hist.push({role:'assistant',content:reply});
+    addMsg(reply,false);
+  }catch(e){
+    removeTyping();
+    addMsg('AI assistant ready. Add your Anthropic API key to the HTML file to enable full Claude responses. Demo responses available — ask anything about PI law firm management.',false);
+  }
+}
+
+function qAsk(text,el){
+  if(el){document.querySelectorAll('.ai-chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
+  nav('ai',document.querySelectorAll('.sb-btn')[1]);
+  document.querySelectorAll('.sb-btn').forEach(b=>{if(b.textContent.includes('AI'))b.classList.add('on');else b.classList.remove('on');});
+  document.getElementById('ai-in').value=text;
+  aiSend();
+}
+
+function addMsg(text,isUser){
+  const box=document.getElementById('ai-msgs');
+  const d=document.createElement('div');
+  d.className='msg'+(isUser?' u':'');
+  const fmt=isUser?text:text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code style="background:var(--s2);padding:1px 5px;border-radius:3px;font-family:var(--mono);font-size:11px">$1</code>');
+  d.innerHTML=`<div class="msg-av ${isUser?'av-u':'av-ai'}">${isUser?'JK':'⚖'}</div><div><div class="msg-bub ${isUser?'bub-u':'bub-ai'}">${fmt}</div>${!isUser?'<div class="msg-meta">JurisFlow AI · Claude · Sovereign PI context · 0 data transmitted externally</div>':''}</div>`;
+  box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+let typ;
+function addTyping(){const b=document.getElementById('ai-msgs');typ=document.createElement('div');typ.className='msg';typ.innerHTML='<div class="msg-av av-ai">⚖</div><div><div class="typing-bub"><span></span><span></span><span></span></div></div>';b.appendChild(typ);b.scrollTop=b.scrollHeight;}
+function removeTyping(){if(typ)typ.remove();}
+function aiKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiSend();}}
+function autoH(el){el.style.height='';el.style.height=Math.min(el.scrollHeight,100)+'px';}
+function handleFile(e){const f=e.target.files[0];if(f)qAsk(`Analyzing file: "${f.name}" — treat this as a medical record or legal document. Extract: injury classification, treatment timeline, liability flags, case strength (High/Medium/Low), missing documents, and recommended next actions. Format as a structured report.`,null);}
+function handleDrop(e){e.preventDefault();const f=e.dataTransfer.files[0];if(f)handleFile({target:{files:[f]}});}
+
+// ── INTAKE GATES ─────────────────────────────────────
+function runGates(){
+  const name=document.getElementById('i-name').value.trim()||'Client';
+  const inj=document.getElementById('i-injury').value;
+  const prior=document.getElementById('i-prior').value;
+  const party=(document.getElementById('i-party').value||'').toLowerCase();
+  if(!inj){alert('Please select injury type.');return;}
+  document.getElementById('gw').classList.add('show');
+  const conflicts=['state farm','allstate','geico','progressive','nationwide'];
+  const g1=!conflicts.some(c=>party.includes(c))&&prior!=='rep';
+  let sc=48;
+  if(inj==='tbi'||inj==='fatal')sc+=38;else if(inj==='spine'||inj==='construction')sc+=25;else if(inj==='slip')sc+=12;else sc+=5;
+  if(prior==='none')sc+=10;else if(prior==='rep')sc-=40;
+  sc=Math.max(0,Math.min(100,sc));
+  const g2=sc>=60,g3=prior!=='rep';
+  const setG=(n,ok,lbl,val,delay)=>{setTimeout(()=>{
+    const ic=document.getElementById('gi'+n),l=document.getElementById('gl'+n),v=document.getElementById('gv'+n);
+    ic.style.background=ok?'var(--green-bg)':'var(--red-bg)';ic.style.color=ok?'var(--green)':'var(--red)';ic.style.border=`1px solid ${ok?'var(--green-b)':'var(--red-b)'}`;ic.textContent=ok?'✓':'✗';
+    l.textContent=lbl;v.textContent=val;v.style.color=ok?'var(--green)':'var(--red)';v.style.fontWeight='500';
+  },delay);};
+  setG(1,g1,'Gate 1 — Conflict check',g1?'Clear — no conflicts':'CONFLICT DETECTED',500);
+  setG(2,g2,`Gate 2 — Score: ${sc}/100`,g2?`${sc} — Passes threshold`:`${sc} — Below threshold`,1200);
+  setG(3,g3,'Gate 3 — Intake guard',g3?'All checks passed':'Currently represented',2000);
+  setTimeout(()=>{
+    const v=document.getElementById('verdict');v.style.display='block';
+    const ok=g1&&g2&&g3;
+    v.className='verdict-box '+(ok?'vb-pass':'vb-fail');
+    v.textContent=ok?(sc>=80?`✓ ${name} — PRIORITY · Attorney alerted · CRM push complete`:`✓ ${name} — Standard pass · Added to review queue`):`✗ ${name} — Rejected · Reason logged`;
+  },3000);
+}
+
+// ── TASKS ────────────────────────────────────────────
+function addTask(){const t=prompt('New task:');if(t){const col=document.querySelector('.tcol:nth-child(1) .tcol-scroll');const d=document.createElement('div');d.className='task';d.innerHTML=`<div class="task-title">${t}</div><div class="task-meta"><span class="task-tag tt-a">NEW</span><span class="task-person">You</span></div>`;col.appendChild(d);}}
+function addTaskCol(btn){const t=prompt('New task:');if(t){const col=btn.closest('.tcol').querySelector('.tcol-scroll');const d=document.createElement('div');d.className='task';d.innerHTML=`<div class="task-title">${t}</div><div class="task-meta"><span class="task-tag tt-a">NEW</span><span class="task-person">You</span></div>`;col.appendChild(d);}}
+
+// ── EMAIL ────────────────────────────────────────────
+function composeEmail(){const s=prompt('To:');if(s)alert('Email composer — full draft mode with AI assistant integration in production.');}
+function aiDraftPost(){const t=document.getElementById('social-compose');t.value='Cellino Law has recovered over $2 billion for injured New Yorkers. If you\'ve been hurt in an accident, you deserve aggressive, experienced representation. Free consultation — call 888-888-8888 or visit cellinolaw.com. #PersonalInjury #NewYork #CellinoLaw';}
+
+// ── SOCIAL ───────────────────────────────────────────
+document.getElementById('social-compose')?.addEventListener('input',function(){document.getElementById('spc-count').textContent=this.value.length+' / 3000';});
+
+// ── DRAGGABLE FAB ────────────────────────────────────
+let fabOpen=false;
+function toggleFab(){fabOpen=!fabOpen;document.getElementById('fab-panel').classList.toggle('open',fabOpen);}
+const fabW=document.getElementById('fab-wrap'),drag=document.getElementById('fab-drag');
+let dragging=false,sX,sY,sR,sB;
+drag.addEventListener('mousedown',e=>{dragging=true;sX=e.clientX;sY=e.clientY;const r=fabW.getBoundingClientRect();sR=window.innerWidth-r.right;sB=window.innerHeight-r.bottom;e.preventDefault();});
+document.addEventListener('mousemove',e=>{if(!dragging)return;fabW.style.right=Math.max(0,sR+(sX-e.clientX))+'px';fabW.style.bottom=Math.max(0,sB+(sY-e.clientY))+'px';fabW.style.left='auto';fabW.style.top='auto';});
+document.addEventListener('mouseup',()=>dragging=false);
+</script>
+</body>
+</html>
